@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Location Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/locations.css') }}">
+</head>
+
+<body>
+
+    <div class="location-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <span class="brand-icon">🌍</span>
+                <h2>Disaster<span>Monitor</span></h2>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="{{ url_for('dashboard') }}">
+                    📊 Dashboard
+                </a>
+
+                <a href="{{ url_for('disasters_page') }}">
+                    ⚠️ Disasters
+                </a>
+
+                <a href="{{ url_for('locations_page') }}" class="active">
+                    📍 Locations
+                </a>
+
+                <a href="{{ url_for('reports_page') }}">
+                    📑 Reports
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="{{ url_for('logout') }}">
+                    🚪 Logout
+                </a>
+            </div>
+
+        </aside>
+
+        <main class="location-main">
+
+            <header class="location-header">
+                <div>
+                    <p class="eyebrow">DISASTER MANAGEMENT SYSTEM</p>
+                    <h1>Location Management</h1>
+                    <p class="subtitle">
+                        Register and monitor disaster-affected areas.
+                    </p>
+                </div>
+
+                <div class="admin-label">Administrator</div>
+            </header>
+
+            <section class="location-stats">
+
+                <div class="location-stat-card">
+                    <div class="stat-icon purple">📍</div>
+                    <div>
+                        <p>Total Locations</p>
+                        <h2 id="totalLocations">0</h2>
+                    </div>
+                </div>
+
+                <div class="location-stat-card">
+                    <div class="stat-icon orange">👥</div>
+                    <div>
+                        <p>Total Affected Population</p>
+                        <h2 id="totalPopulation">0</h2>
+                    </div>
+                </div>
+
+                <div class="location-stat-card">
+                    <div class="stat-icon blue">🏠</div>
+                    <div>
+                        <p>Shelter Capacity</p>
+                        <h2 id="totalCapacity">0</h2>
+                    </div>
+                </div>
+
+                <div class="location-stat-card">
+                    <div class="stat-icon green">🛏️</div>
+                    <div>
+                        <p>Available Shelter Spaces</p>
+                        <h2 id="totalAvailable">0</h2>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="location-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2 id="formTitle">Add Affected Location</h2>
+                        <p>
+                            Enter the location and relief shelter information.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="locationForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="locationName">Location Name *</label>
+                            <input type="text"
+                                   id="locationName"
+                                   required
+                                   placeholder="Example: Velachery">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="district">District *</label>
+                            <input type="text"
+                                   id="district"
+                                   required
+                                   placeholder="Example: Chennai">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="state">State *</label>
+                            <input type="text"
+                                   id="state"
+                                   required
+                                   placeholder="Example: Tamil Nadu">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="affectedPopulation">
+                                Affected Population *
+                            </label>
+                            <input type="number"
+                                   id="affectedPopulation"
+                                   min="0"
+                                   value="0"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="shelterCapacity">
+                                Total Shelter Capacity *
+                            </label>
+                            <input type="number"
+                                   id="shelterCapacity"
+                                   min="0"
+                                   value="0"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="shelterAvailable">
+                                Available Shelter Spaces *
+                            </label>
+                            <input type="number"
+                                   id="shelterAvailable"
+                                   min="0"
+                                   value="0"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reportedDate">Reported Date *</label>
+                            <input type="date"
+                                   id="reportedDate"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit"
+                                class="primary-btn"
+                                id="submitButton">
+                            + Add Location
+                        </button>
+
+                        <button type="button"
+                                class="secondary-btn"
+                                id="cancelButton"
+                                hidden>
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="location-panel records-panel">
+
+                <div class="panel-heading records-heading">
+                    <div>
+                        <h2>Registered Locations</h2>
+                        <p>
+                            Search, review, edit, or remove affected locations.
+                        </p>
+                    </div>
+
+                    <input type="search"
+                           id="searchInput"
+                           class="search-input"
+                           placeholder="Search location or district...">
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Location</th>
+                                <th>District / State</th>
+                                <th>Affected Population</th>
+                                <th>Shelter Capacity</th>
+                                <th>Available Spaces</th>
+                                <th>Reported Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="locationsTableBody">
+                            <tr>
+                                <td colspan="7" class="empty-cell">
+                                    Loading location records...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <p id="recordCount" class="record-count">
+                    0 locations
+                </p>
+
+            </section>
+
+            <div id="notification"
+                 class="notification"
+                 role="status">
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/locations.js') }}"></script>
+
+</body>
+</html>

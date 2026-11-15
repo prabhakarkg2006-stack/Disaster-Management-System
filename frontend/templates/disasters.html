@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Disaster Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/disasters.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🌍</div>
+            <div>
+                <h2>DisasterWatch</h2>
+                <span>Management Portal</span>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <a href="{{ url_for('dashboard') }}" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('disasters_page') }}" class="nav-link active">
+                <span>🌪️</span> Disasters
+            </a>
+
+            <a href="{{ url_for('locations_page') }}" class="nav-link">
+                <span>📍</span> Locations
+            </a>
+
+            <a href="{{ url_for('reports_page') }}" class="nav-link">
+                <span>📊</span> Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+
+                <div>
+                    <strong>{{ admin_username }}</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="logout-link">
+                ↪ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Disaster Management</h1>
+                <p>Register and manage disaster incidents</p>
+            </div>
+
+            <a href="{{ url_for('dashboard') }}" class="back-button">
+                ← Dashboard
+            </a>
+
+        </header>
+
+        <!-- Notification -->
+        <div id="notification" class="notification"></div>
+
+        <!-- Summary Cards -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <span>Total Records</span>
+                <h2 id="totalCount">0</h2>
+            </div>
+
+            <div class="summary-card active-card">
+                <span>Active Disasters</span>
+                <h2 id="activeCount">0</h2>
+            </div>
+
+            <div class="summary-card resolved-card">
+                <span>Resolved Disasters</span>
+                <h2 id="resolvedCount">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Add Disaster Form -->
+        <section class="form-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2 id="formTitle">Add New Disaster</h2>
+                    <p>Enter the incident details below</p>
+                </div>
+            </div>
+
+            <form id="disasterForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="disasterName">Disaster Name *</label>
+
+                        <input
+                            type="text"
+                            id="disasterName"
+                            placeholder="Example: Chennai Flood"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="disasterType">Disaster Type *</label>
+
+                        <select id="disasterType" required>
+                            <option value="">Select disaster type</option>
+                            <option value="Flood">Flood</option>
+                            <option value="Cyclone">Cyclone</option>
+                            <option value="Earthquake">Earthquake</option>
+                            <option value="Fire">Fire</option>
+                            <option value="Landslide">Landslide</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Affected Location *</label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            placeholder="Example: Chennai, Tamil Nadu"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="severity">Severity Level *</label>
+
+                        <select id="severity" required>
+                            <option value="">Select severity</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Disaster Status *</label>
+
+                        <select id="status" required>
+                            <option value="Active">Active</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reportedDate">Reported Date *</label>
+
+                        <input
+                            type="date"
+                            id="reportedDate"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Description</label>
+
+                        <textarea
+                            id="description"
+                            rows="3"
+                            maxlength="1000"
+                            placeholder="Enter details about the disaster..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit"
+                            id="saveButton"
+                            class="primary-button">
+                        + Add Disaster
+                    </button>
+
+                    <button type="button"
+                            id="cancelButton"
+                            class="secondary-button"
+                            hidden>
+                        Cancel Edit
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Disaster Records -->
+        <section class="records-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Disaster Records</h2>
+                    <p>View and manage registered incidents</p>
+                </div>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="filters">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search disaster or location..."
+                >
+
+                <select id="typeFilter">
+                    <option value="">All Disaster Types</option>
+                    <option value="Flood">Flood</option>
+                    <option value="Cyclone">Cyclone</option>
+                    <option value="Earthquake">Earthquake</option>
+                    <option value="Fire">Fire</option>
+                    <option value="Landslide">Landslide</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+
+            </div>
+
+            <!-- Table -->
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Disaster Name</th>
+                            <th>Type</th>
+                            <th>Location</th>
+                            <th>Severity</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="disasterTable">
+
+                        <tr>
+                            <td colspan="8" class="empty-message">
+                                Loading records...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            MX3084 | Disaster Risk Reduction and Management
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/disasters.js') }}"></script>
+
+</body>
+</html>

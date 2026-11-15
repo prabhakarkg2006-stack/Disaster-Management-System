@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports and History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reports.css') }}">
+</head>
+<body>
+    <div class="reports-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">🌍</span>
+                <h2>Disaster<span>Monitor</span></h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}">📊 Dashboard</a>
+                <a href="{{ url_for('disasters_page') }}">⚠️ Disasters</a>
+                <a href="{{ url_for('locations_page') }}">📍 Locations</a>
+                <a href="{{ url_for('reports_page') }}" class="active">📑 Reports</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="{{ url_for('logout') }}">🚪 Logout</a>
+            </div>
+        </aside>
+
+        <main class="reports-main">
+            <header class="reports-header">
+                <div>
+                    <p class="eyebrow">DISASTER MANAGEMENT SYSTEM</p>
+                    <h1>Reports and History</h1>
+                    <p class="subtitle">Review disaster statistics, locations, and system activities.</p>
+                </div>
+                <div class="admin-label">Administrator</div>
+            </header>
+
+            <section class="report-stats">
+                <article class="report-stat">
+                    <span>⚠️</span>
+                    <div>
+                        <p>Total Disasters</p>
+                        <h2 id="totalDisasters">0</h2>
+                    </div>
+                </article>
+
+                <article class="report-stat">
+                    <span>🔴</span>
+                    <div>
+                        <p>Active Disasters</p>
+                        <h2 id="activeDisasters">0</h2>
+                    </div>
+                </article>
+
+                <article class="report-stat">
+                    <span>📍</span>
+                    <div>
+                        <p>Affected Locations</p>
+                        <h2 id="totalLocations">0</h2>
+                    </div>
+                </article>
+
+                <article class="report-stat">
+                    <span>👥</span>
+                    <div>
+                        <p>Affected Population</p>
+                        <h2 id="affectedPopulation">0</h2>
+                    </div>
+                </article>
+
+                <article class="report-stat">
+                    <span>🏠</span>
+                    <div>
+                        <p>Shelter Capacity</p>
+                        <h2 id="shelterCapacity">0</h2>
+                    </div>
+                </article>
+
+                <article class="report-stat">
+                    <span>🛏️</span>
+                    <div>
+                        <p>Available Spaces</p>
+                        <h2 id="shelterAvailable">0</h2>
+                    </div>
+                </article>
+            </section>
+
+            <section class="report-panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Disaster Statistics</h2>
+                        <p>Disaster counts grouped by type and severity.</p>
+                    </div>
+                </div>
+
+                <div class="statistics-grid">
+                    <div>
+                        <h3>By Disaster Type</h3>
+                        <div id="typeStatistics" class="statistics-list">
+                            Loading...
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3>By Severity</h3>
+                        <div id="severityStatistics" class="statistics-list">
+                            Loading...
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="report-panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Export Reports</h2>
+                        <p>Download your records as CSV files for Excel.</p>
+                    </div>
+                </div>
+
+                <div class="export-actions">
+                    <a href="/api/reports/export/disasters" class="export-btn">
+                        📥 Download Disaster Report
+                    </a>
+                    <a href="/api/reports/export/locations" class="export-btn secondary-export">
+                        📥 Download Location Report
+                    </a>
+                </div>
+            </section>
+
+            <section class="report-panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Disaster Records</h2>
+                        <p>All registered disaster information.</p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Disaster</th>
+                                <th>Type</th>
+                                <th>Location</th>
+                                <th>Severity</th>
+                                <th>Status</th>
+                                <th>Reported Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="disasterReportBody">
+                            <tr><td colspan="6" class="empty-cell">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="report-panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Affected Location Records</h2>
+                        <p>Population and shelter information by location.</p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Location</th>
+                                <th>District</th>
+                                <th>State</th>
+                                <th>Population</th>
+                                <th>Shelter Capacity</th>
+                                <th>Available Spaces</th>
+                            </tr>
+                        </thead>
+                        <tbody id="locationReportBody">
+                            <tr><td colspan="6" class="empty-cell">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="report-panel">
+                <div class="section-heading history-heading">
+                    <div>
+                        <h2>Activity History</h2>
+                        <p>Recent administrator actions in the system.</p>
+                    </div>
+
+                    <select id="actionFilter" class="history-filter">
+                        <option value="">All Activities</option>
+                        <option value="Login">Login</option>
+                        <option value="Logout">Logout</option>
+                        <option value="Added">Added</option>
+                        <option value="Updated">Updated</option>
+                        <option value="Deleted">Deleted</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Administrator</th>
+                                <th>Action</th>
+                                <th>Module</th>
+                                <th>Details</th>
+                                <th>Date and Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr><td colspan="5" class="empty-cell">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div id="reportNotification" class="report-notification" role="status"></div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+</body>
+</html>

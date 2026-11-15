@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Disaster Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🌍</div>
+            <div>
+                <h2>DisasterWatch</h2>
+                <span>Management Portal</span>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <a href="{{ url_for('dashboard') }}" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('disasters_page') }}" class="nav-link">
+                <span>🌪️</span> Disasters
+            </a>
+
+            <a href="{{ url_for('locations_page') }}" class="nav-link">
+                <span>📍</span> Locations
+            </a>
+
+            <a href="{{ url_for('reports_page') }}" class="nav-link">
+                <span>📊</span> Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>{{ admin_username }}</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="logout-link">
+                ↪ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Monitor and manage disaster information</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-indicator"></span>
+                <span>System Online</span>
+            </div>
+
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <div>
+                <h2>Welcome back, {{ admin_username }}! 👋</h2>
+                <p>Here is your disaster monitoring summary.</p>
+            </div>
+
+            <div class="date-display" id="currentDate"></div>
+
+        </section>
+
+        <!-- Statistics Cards -->
+        <section class="stats-grid">
+
+            <div class="stat-card blue">
+                <div class="stat-top">
+                    <span>Total Disasters</span>
+                    <div class="stat-icon">🌍</div>
+                </div>
+                <h2 id="totalDisasters">0</h2>
+                <p>All recorded incidents</p>
+            </div>
+
+            <div class="stat-card orange">
+                <div class="stat-top">
+                    <span>Active Disasters</span>
+                    <div class="stat-icon">⚠️</div>
+                </div>
+                <h2 id="activeDisasters">0</h2>
+                <p>Currently active incidents</p>
+            </div>
+
+            <div class="stat-card green">
+                <div class="stat-top">
+                    <span>Resolved Disasters</span>
+                    <div class="stat-icon">✅</div>
+                </div>
+                <h2 id="resolvedDisasters">0</h2>
+                <p>Successfully resolved</p>
+            </div>
+
+            <div class="stat-card purple">
+                <div class="stat-top">
+                    <span>Affected Locations</span>
+                    <div class="stat-icon">📍</div>
+                </div>
+                <h2 id="totalLocations">0</h2>
+                <p>Registered affected areas</p>
+            </div>
+
+        </section>
+
+        <!-- Charts -->
+        <section class="charts-grid">
+
+            <div class="chart-card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Disaster Distribution</h3>
+                        <p>Incidents by disaster type</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="disasterPieChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Monthly Disaster Trends</h3>
+                        <p>Recorded incidents by month</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="monthlyBarChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Recent Disasters -->
+        <section class="recent-section">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Recent Disaster Records</h3>
+                    <p>Latest reported incidents</p>
+                </div>
+
+                <span class="record-label">Latest 5 Records</span>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Disaster Name</th>
+                            <th>Type</th>
+                            <th>Location</th>
+                            <th>Severity</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentDisasters">
+
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                Loading disaster records...
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            MX3084 | Disaster Risk Reduction and Management
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
