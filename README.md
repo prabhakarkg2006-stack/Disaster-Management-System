@@ -1,5 +1,5 @@
 
-# Disaster Management and Monitoring System
+# Disaster Watch: A Disaster Management and Monitoring System
 
 ## Project Information
 
